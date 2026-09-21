@@ -1,11 +1,9 @@
 # kalman-filter-state-space-finance
 volatility-modelling-capm-hedge-ratio-estimation-pairs-trading-analysis
 
-# Kalman Filter & State-Space Methods in Finance
 
 Time-varying betas, hedge ratios and cointegration on five US stocks — estimated with the Kalman filter, and checked against what the standard static and rolling-window approaches would have told you instead.
 
----
 
 ## What this project is about
 
@@ -17,7 +15,6 @@ The short version: the relationships genuinely move, and the Kalman filter track
 
 Everything runs on the same five stocks (AAPL, MSFT, JPM, XOM, KO) and the S&P 500, daily from 2006 to 2026, pulled from Yahoo Finance.
 
----
 
 ## Why bother making beta time-varying
 
@@ -27,7 +24,6 @@ So the constant-beta assumption isn't a harmless simplification. It's wrong in a
 
 I implemented the filters and smoothers from scratch in NumPy rather than calling a library, with the hyperparameters estimated by maximum likelihood through the prediction-error decomposition. That was partly so I understood every line of it, and partly because it's the difference between "I ran a package" and "I can tell you what happens inside it."
 
----
 
 ## The three applications
 
@@ -39,7 +35,6 @@ The same idea — a drifting parameter as a hidden state — runs through three 
 
 **Pairs trading.** Here the drifting parameter is the cointegrating coefficient between two related stocks. Track it with the filter, build a spread, trade the z-score, and see whether a better-estimated coefficient makes for a better strategy.
 
----
 
 ## How I checked whether any of it actually works
 
@@ -53,7 +48,6 @@ This is the part I care about most, because it's where a project like this usual
 
 **And I decomposed the error.** A bias-variance breakdown showing that static estimation is bias-dominated (it can't move), rolling is variance-dominated (it's noisy), and the filter sits between them — resolving the same trade-off by maximum likelihood instead of by an arbitrary window length.
 
----
 
 ## What I found
 
@@ -65,7 +59,6 @@ This is the part I care about most, because it's where a project like this usual
 
 **The multivariate model helped less than I expected — and I can show why.** The precision matrix, which is the inverse of the error covariance, shows the stocks' errors are almost conditionally independent once you control for the others. With no shared information to pool, the joint filter can't do much more than five separate ones would. A more correlated cross-section would change that.
 
----
 
 ## Where the assumptions break
 
@@ -79,7 +72,6 @@ Worth being honest about, because the diagnostics don't fully cooperate.
 
 So the honest takeaway isn't "the Kalman filter wins." It's a map of where dynamic estimation helps, which metrics can even detect the improvement, and which assumptions quietly limit the whole thing.
 
----
 
 ## Supporting work
 
@@ -90,6 +82,6 @@ Alongside the three main applications:
 - **Risk.** Value-at-Risk and Expected Shortfall computed across the volatility, hedging and pairs work, plus historical and hypothetical stress tests.
 - **Factor model.** A Fama-French three-factor extension, moving from a single market factor to market, size and value.
 
----
+--------------
 
 ## Files in this repo
