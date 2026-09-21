@@ -83,5 +83,3 @@ Alongside the three main applications:
 - **Factor model.** A Fama-French three-factor extension, moving from a single market factor to market, size and value.
 
 --------------
-
-## Files in this repo
